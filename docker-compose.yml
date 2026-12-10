@@ -1,0 +1,211 @@
+name: appmetrics
+
+# Imagen personalizada para los cuatro nodos.
+x-hadoop-build: &hadoop-build
+  context: ./docker/hadoop
+  dockerfile: Dockerfile
+
+# Configuracion de Hadoop.
+x-hadoop-environment: &hadoop-environment
+  CLUSTER_NAME: appmetrics
+  HADOOP_HOME: /opt/hadoop-3.2.1
+
+  CORE_CONF_fs_defaultFS: hdfs://master:9000
+  CORE_CONF_hadoop_http_staticuser_user: root
+
+  # HDFS
+  HDFS_CONF_dfs_replication: "3"
+  HDFS_CONF_dfs_namenode_name_dir: file:///hadoop/dfs/name
+  HDFS_CONF_dfs_datanode_data_dir: file:///hadoop/dfs/data
+  HDFS_CONF_dfs_namenode_datanode_registration_ip___hostname___check: "false"
+
+  # YARN
+  YARN_CONF_yarn_resourcemanager_hostname: master
+  YARN_CONF_yarn_nodemanager_aux___services: mapreduce_shuffle
+  YARN_CONF_yarn_nodemanager_env___whitelist: "JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME,PATH"
+  YARN_CONF_yarn_nodemanager_resource_memory___mb: "2048"
+  YARN_CONF_yarn_nodemanager_resource_cpu___vcores: "2"
+
+  # MapReduce sobre YARN
+  MAPRED_CONF_mapreduce_framework_name: yarn
+  MAPRED_CONF_mapreduce_map_memory_mb: "1024"
+  MAPRED_CONF_mapreduce_reduce_memory_mb: "1024"
+  MAPRED_CONF_mapreduce_map_java_opts: "-Xmx768m"
+  MAPRED_CONF_mapreduce_reduce_java_opts: "-Xmx768m"
+  MAPRED_CONF_yarn_app_mapreduce_am_env: "HADOOP_MAPRED_HOME=/opt/hadoop-3.2.1"
+  MAPRED_CONF_mapreduce_map_env: "HADOOP_MAPRED_HOME=/opt/hadoop-3.2.1"
+  MAPRED_CONF_mapreduce_reduce_env: "HADOOP_MAPRED_HOME=/opt/hadoop-3.2.1"
+
+services:
+  # ============================================================
+  # MASTER: NameNode + ResourceManager
+  # ============================================================
+  master:
+    build: *hadoop-build
+    image: appmetrics-hadoop:3.2.1
+    container_name: appmetrics-master
+    hostname: master
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+
+    command: ["/bin/bash", "/usr/local/bin/start-services.sh"]
+
+    environment:
+      <<: *hadoop-environment
+      NODE_ROLE: master
+
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+      - "8088:8088"
+
+    volumes:
+      # Persistencia de metadatos HDFS.
+      - hadoop_namenode:/hadoop/dfs/name
+
+      # Dataset local de Windows, disponible en el contenedor Master.
+      - ./data:/opt/appmetrics/data:ro
+
+    networks:
+      - hadoop-net
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9870/ >/dev/null && curl -fsS http://localhost:8088/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+  # ============================================================
+  # WORKER 1: DataNode + NodeManager
+  # ============================================================
+  worker1:
+    build: *hadoop-build
+    image: appmetrics-hadoop:3.2.1
+    container_name: appmetrics-worker1
+    hostname: worker1
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+
+    command: ["/bin/bash", "/usr/local/bin/start-services.sh"]
+
+    environment:
+      <<: *hadoop-environment
+      NODE_ROLE: worker
+
+    ports:
+      - "9864:9864"
+      - "8042:8042"
+
+    volumes:
+      - hadoop_worker1_data:/hadoop/dfs/data
+
+    depends_on:
+      master:
+        condition: service_healthy
+
+    networks:
+      - hadoop-net
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9864/ >/dev/null && curl -fsS http://localhost:8042/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+  # ============================================================
+  # WORKER 2: DataNode + NodeManager
+  # ============================================================
+  worker2:
+    build: *hadoop-build
+    image: appmetrics-hadoop:3.2.1
+    container_name: appmetrics-worker2
+    hostname: worker2
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+
+    command: ["/bin/bash", "/usr/local/bin/start-services.sh"]
+
+    environment:
+      <<: *hadoop-environment
+      NODE_ROLE: worker
+
+    ports:
+      - "9865:9864"
+      - "8043:8042"
+
+    volumes:
+      - hadoop_worker2_data:/hadoop/dfs/data
+
+    depends_on:
+      master:
+        condition: service_healthy
+
+    networks:
+      - hadoop-net
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9864/ >/dev/null && curl -fsS http://localhost:8042/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+  # ============================================================
+  # WORKER 3: DataNode + NodeManager
+  # ============================================================
+  worker3:
+    build: *hadoop-build
+    image: appmetrics-hadoop:3.2.1
+    container_name: appmetrics-worker3
+    hostname: worker3
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+
+    command: ["/bin/bash", "/usr/local/bin/start-services.sh"]
+
+    environment:
+      <<: *hadoop-environment
+      NODE_ROLE: worker
+
+    ports:
+      - "9866:9864"
+      - "8044:8042"
+
+    volumes:
+      - hadoop_worker3_data:/hadoop/dfs/data
+
+    depends_on:
+      master:
+        condition: service_healthy
+
+    networks:
+      - hadoop-net
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9864/ >/dev/null && curl -fsS http://localhost:8042/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+# ==============================================================
+# RED DOCKER
+# ==============================================================
+networks:
+  hadoop-net:
+    driver: bridge
+
+# ==============================================================
+# ALMACENAMIENTO PERSISTENTE
+# ==============================================================
+volumes:
+  hadoop_namenode:
+  hadoop_worker1_data:
+  hadoop_worker2_data:
+  hadoop_worker3_data:

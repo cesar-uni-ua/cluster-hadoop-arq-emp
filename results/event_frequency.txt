@@ -1,0 +1,15 @@
+add_to_cart	47
+app_open	158
+category_view	94
+app_close	157
+login	125
+product_view	131
+remove_from_cart	2
+checkout_start	38
+home_view	157
+logout	20
+notification_click	35
+payment_failed	4
+profile_view	30
+purchase	34
+search	92

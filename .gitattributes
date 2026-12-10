@@ -1,0 +1,96 @@
+# ==========================================
+# APPMETRICS - GIT ATTRIBUTES
+# ==========================================
+
+# ------------------------------------------
+# CONFIGURACION GENERAL
+# ------------------------------------------
+
+# Normalizar finales de linea a LF
+* text=auto
+
+
+# ------------------------------------------
+# PYTHON
+# ------------------------------------------
+
+*.py text eol=lf
+
+
+# ------------------------------------------
+# SHELL / LINUX
+# ------------------------------------------
+
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+
+# ------------------------------------------
+# POWERSHELL / WINDOWS
+# ------------------------------------------
+
+*.ps1 text eol=crlf
+
+
+# ------------------------------------------
+# DOCKER Y CONFIGURACION
+# ------------------------------------------
+
+*.yml text eol=lf
+*.yaml text eol=lf
+*.conf text eol=lf
+*.properties text eol=lf
+*.env text eol=lf
+*.example text eol=lf
+
+
+# ------------------------------------------
+# DOCUMENTACION
+# ------------------------------------------
+
+*.md text eol=lf
+*.txt text eol=lf
+
+
+# ------------------------------------------
+# DATOS Y RESULTADOS
+# ------------------------------------------
+
+*.csv text eol=lf
+*.tsv text eol=lf
+
+
+# ------------------------------------------
+# JSON
+# ------------------------------------------
+
+*.json text eol=lf
+
+
+# ------------------------------------------
+# ARCHIVOS BINARIOS
+# ------------------------------------------
+
+*.pbix binary
+*.pbit binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.jar binary
+*.joblib binary
+*.pkl binary
+*.parquet binary
+*.xlsx binary
+*.xls binary
+*.docx binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

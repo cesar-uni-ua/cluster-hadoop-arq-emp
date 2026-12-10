@@ -1,0 +1,29 @@
+18-24|Argentina|iOS	240.13	1	240.13
+18-24|Colombia|Web	143.46	1	143.46
+18-24|United States|iOS	626.27	1	626.27
+25-34|Colombia|Web	412.34	1	412.34
+25-34|Peru|Web	481.73	1	481.73
+25-34|United States|iOS	537.74	1	537.74
+35-44|Mexico|Web	492.89	1	492.89
+35-44|United States|iOS	371.07	1	371.07
+45-54|Chile|Web	198.56	1	198.56
+18-24|Argentina|Web	498.87	1	498.87
+18-24|Brazil|Android	279.07	1	279.07
+18-24|Chile|Android	70.72	1	70.72
+18-24|Mexico|Android	363.83	1	363.83
+25-34|United States|Web	379.91	1	379.91
+35-44|Ecuador|iOS	263.56	1	263.56
+35-44|Mexico|Android	403.35	1	403.35
+35-44|Spain|iOS	144.28	1	144.28
+45-54|Colombia|iOS	393.15	1	393.15
+45-54|United States|Android	643.93	1	643.93
+18-24|Chile|iOS	262.90	1	262.90
+18-24|Colombia|iOS	28.46	1	28.46
+25-34|Colombia|Android	289.86	1	289.86
+25-34|Colombia|iOS	668.18	2	334.09
+25-34|Peru|iOS	1364.49	4	341.12
+35-44|Argentina|iOS	253.66	1	253.66
+35-44|Brazil|iOS	935.59	2	467.80
+35-44|Ecuador|Web	647.20	1	647.20
+35-44|Mexico|iOS	23.22	1	23.22
+35-44|Peru|Web	80.72	1	80.72

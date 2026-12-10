@@ -1,0 +1,96 @@
+# ==========================================
+# APPMETRICS - GITIGNORE
+# ==========================================
+
+# ------------------------------------------
+# DATASET
+# ------------------------------------------
+
+# Ignorar dataset completo de 4 GB
+/data/app_telemetry.txt
+
+# Mantener la muestra de datos
+!/data/sample_data.txt
+
+
+# ------------------------------------------
+# PYTHON - CACHE Y ARCHIVOS TEMPORALES
+# ------------------------------------------
+
+__pycache__/
+**/__pycache__/
+
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+
+# Herramientas Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+
+# ------------------------------------------
+# ARCHIVOS DEL SISTEMA OPERATIVO
+# ------------------------------------------
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+
+# ------------------------------------------
+# EDITORES Y ENTORNOS DE DESARROLLO
+# ------------------------------------------
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ------------------------------------------
+# LOGS Y ARCHIVOS TEMPORALES
+# ------------------------------------------
+
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.old
+
+
+# ------------------------------------------
+# VARIABLES DE ENTORNO Y CREDENCIALES
+# ------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+
+# ------------------------------------------
+# DOCKER - ARCHIVOS GENERADOS
+# ------------------------------------------
+
+# No ignorar Dockerfile, scripts .sh ni docker-compose.yml
+# Ignorar únicamente archivos temporales de Docker
+*.tar
+*.tar.gz
